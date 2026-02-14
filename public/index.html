@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>♦ Diamond Average Game</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="game-container">
+
+    <h1 class="title">♦ Diamond Game</h1>
+    <p class="subtitle">Closest to the average survives.</p>
+
+    <!-- HOW TO PLAY -->
+    <div class="card instructions">
+      <h2>🎮 How to Play</h2>
+      <ul>
+        <li>Enter your name and join the game.</li>
+        <li>When the round starts, choose a number (0–100).</li>
+        <li>The average of all numbers is calculated.</li>
+        <li>Closest to the average survives.</li>
+        <li>Others receive a loss ❌</li>
+        <li>3 losses = eliminated ☠️</li>
+      </ul>
+    </div>
+
+    <!-- LOBBY -->
+    <div id="lobby" class="card">
+      <h2>Enter Game</h2>
+      <input type="text" id="name" placeholder="Enter your name" />
+      <button id="joinBtn" class="btn">Join Game</button>
+      <p id="playerCount"></p>
+    </div>
+
+    <!-- WAITING -->
+    <div id="waiting" class="card hidden">
+      <h2>Waiting for players...</h2>
+      <p class="pulse">Game will start soon ⏳</p>
+    </div>
+
+    <!-- GAME -->
+    <div id="game" class="card hidden">
+      <h2>Choose a number (0–100)</h2>
+      <p id="timer" class="pulse">Time left: 30s</p>
+
+      <input type="number" id="number" min="0" max="100"/>
+      <button id="submitNumber" class="btn">Lock Number</button>
+    </div>
+
+    <!-- NEXT ROUND MESSAGE -->
+    <div id="nextRound" class="card hidden">
+      <h2 class="glow">⚡ Next Round Starting...</h2>
+      <p>Prepare yourself 🔥</p>
+    </div>
+
+    <!-- RESULTS -->
+    <div id="results" class="results hidden">
+      <h2>Round Results</h2>
+      <p id="averageText"></p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Player</th>
+            <th>Number</th>
+            <th>Status</th>
+            <th>Losses</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/script.js"></script>
+</body>
+</html>
