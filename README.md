@@ -1,55 +1,110 @@
-# Diamond Game — Real-Time Multiplayer Project
+# Diamond Game — Real-Time Multiplayer Browser Game
 
-A small real-time multiplayer browser game built with Node.js, Express, and Socket.IO. The server coordinates connected players, round timers, number submissions, and round results.
+A small real-time multiplayer browser game built with Node.js, Express, and Socket.IO. The server coordinates connected players, timed rounds, number submissions, and shared round results.
+
+## Overview
+
+The project demonstrates event-driven client/server communication. The browser client connects to a Socket.IO server, while the server manages the shared game flow and broadcasts updates to connected clients.
+
+## Features
+
+- Real-time client/server communication with Socket.IO.
+- Express server for serving the browser client.
+- Shared player connection and game-round coordination.
+- Timed rounds and player number submissions.
+- Server-broadcast round results.
 
 ## Technology
 
 - Node.js
-- Express
-- Socket.IO
-- HTML, CSS, and browser-side JavaScript (client files are served from `public/`)
+- Express 4
+- Socket.IO 4
+- HTML, CSS, and browser-side JavaScript
 
-## Run locally
+## Project structure
 
-### Prerequisites
+```text
+Diamonds-Game-/
+├── server.js          # Express server and Socket.IO game coordination
+├── package.json       # Dependencies and start script
+├── package-lock.json  # Locked dependency tree
+└── public/            # Browser client assets
+```
+
+## Architecture
+
+- **Client:** Files in `public/` provide the browser interface and emit/receive Socket.IO events.
+- **Server:** `server.js` hosts the application and coordinates game events.
+- **Transport:** Socket.IO maintains a real-time connection between clients and the server.
+
+The repository's current package scripts define `npm start` as `node server.js`. No database dependency is declared in `package.json`.
+
+## Prerequisites
 
 - Node.js 18 or later
 - npm
 
-### Install and start
+## Installation and local setup
 
-```bash
-npm install
-npm start
-```
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/abdullahweb79/Diamonds-Game-.git
+   cd Diamonds-Game-
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the server:
+   ```bash
+   npm start
+   ```
+4. Open `http://localhost:3000` unless a different port is configured through the `PORT` environment variable.
 
-Open the local address printed by the server (the default port is `3000`). To use a different port, set the `PORT` environment variable.
+## Configuration
 
-## How it works
+The server supports the `PORT` environment variable. If deploying to a hosting provider that assigns a port dynamically, ensure the application reads the provider's `PORT` value.
 
-1. Players connect to the Socket.IO server.
-2. Connected players join the same game session.
-3. The server starts a timed round when enough players have joined.
-4. Players submit a number during the round.
-5. The server calculates and broadcasts the round result.
+## Live demo and deployment
 
-## Project structure
+**Status:** No verified public demo URL is currently recorded.
 
-- `server.js` — Express server and Socket.IO game coordination
-- `package.json` — project metadata and start command
-- `package-lock.json` — locked dependency versions
-- `public/` — browser client assets
+This application requires a Node.js host that supports persistent WebSocket connections. GitHub Pages alone cannot run the Socket.IO server.
 
-## Live demo
+Deployment checklist:
+1. Deploy the Node.js application to a compatible hosting provider.
+2. Configure the provider's port/environment settings.
+3. Confirm the server is reachable over HTTPS.
+4. Test that multiple browser clients can connect and receive the same round updates.
+5. Add the verified public URL here after successful testing.
 
-> **Live demo:** [Add the deployed application URL here after the Node.js server has been hosted and tested.]
+## Testing checklist
 
-This is a server-backed Socket.IO application. GitHub Pages alone cannot host its live multiplayer server; a Node.js-compatible hosting environment is required.
+- Start the server with `npm start`.
+- Open the client in two or more browser sessions.
+- Confirm clients can connect.
+- Verify round start, submission, timer, and result events.
+- Test disconnection/reconnection behavior.
+- Confirm untrusted client submissions are validated server-side.
 
-## Development notes
+No automated test script is currently defined in `package.json`.
 
-- Validate all client-submitted values on the server before using them.
-- Add per-room game state before supporting independent matches.
-- Avoid committing `node_modules`, environment files, or credentials. The repository currently contains a committed `node_modules` directory; adding a `.gitignore` does not remove files already tracked by Git.
+## Security and development considerations
 
-Maintained by [Muhammad Abdullah](https://github.com/abdullahweb79).
+- Validate all client-submitted values on the server.
+- Add rate limits and clear handling for invalid or late submissions.
+- Consider isolated room/game state before supporting independent matches.
+- Keep environment files and credentials out of version control.
+- The repository currently contains a committed `node_modules` directory according to the existing project documentation; adding `.gitignore` alone does not untrack already committed dependencies.
+
+## Future improvements
+
+Potential next steps include automated tests, independent game rooms, reconnect handling, improved player feedback, and production logging.
+
+## Author
+
+**Muhammad Abdullah** — [GitHub](https://github.com/abdullahweb79)
+
+## Repository
+
+[View Diamond Game on GitHub](https://github.com/abdullahweb79/Diamonds-Game-)
